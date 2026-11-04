@@ -1,4 +1,3 @@
-document.documentElement.classList.add('js');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Mobile menu: grows out of the button that opens it, closes on pick or outside tap.
@@ -24,51 +23,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-})();
-
-// Sections rise slightly into place; they are readable before this ever runs.
-(() => {
-  const els = document.querySelectorAll('.reveal');
-  if (reduce.matches || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach((el) => io.observe(el));
-})();
-
-// Hero: a few sparks run along invisible power lines.
-(() => {
-  const cv = document.querySelector('.sparks');
-  if (!cv || reduce.matches) return;
-  const ctx = cv.getContext('2d');
-  let w, h, dpr, lines, sparks = [], visible = true, raf;
-  function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = cv.clientWidth; h = cv.clientHeight;
-    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // gently sagging cables across the upper half
-    lines = [0.18, 0.27, 0.4].map((y, i) => ({ y: h * y, sag: 30 + i * 18, tilt: (i - 1) * 40 }));
-  }
-  const pointOn = (l, t) => ({ x: t * w, y: l.y + l.tilt * (t - 0.5) + l.sag * 4 * t * (1 - t) });
-  function spawn() { sparks.push({ l: lines[(Math.random() * lines.length) | 0], t: 0, v: 0.0016 + Math.random() * 0.0022 }); }
-  function frame() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(99, 209, 255, 0.10)';
-    lines.forEach((l) => { ctx.beginPath(); for (let t = 0; t <= 1.001; t += 0.02) { const p = pointOn(l, t); t ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); } ctx.stroke(); });
-    if (sparks.length < 4 && Math.random() < 0.02) spawn();
-    sparks = sparks.filter((s) => s.t <= 1);
-    sparks.forEach((s) => {
-      s.t += s.v;
-      for (let k = 0; k < 14; k++) {           // short fading tail encodes speed
-        const p = pointOn(s.l, Math.max(0, s.t - k * 0.004));
-        ctx.fillStyle = `rgba(150, 225, 255, ${0.9 * (1 - k / 14)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 - k * 0.12, 0, Math.PI * 2); ctx.fill();
-      }
-    });
-    if (visible) raf = requestAnimationFrame(frame);
-  }
-  size(); addEventListener('resize', size);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(frame); }).observe(cv);
 })();
 
 // Gallery carousel: drag with the pointer, flick to throw, snaps where the momentum lands.
