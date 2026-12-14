@@ -4,18 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Milklosh studio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Milklosh studio robi gry: Socketborn, w którym zamieniasz ciało w prąd w Warszawie, i Barierkę, pikselowy bieg po autostradowych barierkach.">
-<meta name="theme-color" content="#04070f">
+<meta name="theme-color" content="#101112">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Milklosh studio">
 <meta property="og:description" content="Socketborn i Barierka: gry z Milklosh studio.">
-<meta property="og:image" content="https://milklosh.studio/assets/img/hero-plac-noca.webp">
+<meta property="og:image" content="https://milklosh.studio/assets/img/tramwaj.webp">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,17 +19,19 @@
 <header class="bar" id="bar">
   <div class="bar-in">
     <a class="brand" href="#top" aria-label="Milklosh studio, na górę strony">
-      <img src="assets/img/znak.png" alt="" width="28" height="28">
-      <span>Milklosh <em>studio</em></span>
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="currentColor" fill="none" stroke-width="3"/>
+        <path fill="currentColor" d="M21 7 10 23h9l-3 11 15-18h-10l6-9z"/>
+      </svg>
     </a>
     <nav class="links" id="menu" aria-label="Główna">
       <a href="#socketborn">Socketborn</a>
       <a href="#barierka">Barierka</a>
       <a href="#kulisy">Kulisy</a>
       <a href="#kontakt">Kontakt</a>
-      <a class="m-only" href="https://www.tiktok.com/@milklosh.studio" target="_blank" rel="noopener">TikTok ↗</a>
+      <a class="m-only" href="https://www.tiktok.com/@milklosh.studio" target="_blank" rel="noopener">TikTok <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </nav>
-    <a class="pill-link" href="https://www.tiktok.com/@milklosh.studio" target="_blank" rel="noopener">TikTok</a>
+    <a class="pill-link" href="https://www.tiktok.com/@milklosh.studio" target="_blank" rel="noopener">TikTok <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
       <span></span><span></span>
     </button>
@@ -42,39 +40,26 @@
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <img src="assets/img/hero-plac-noca.webp" alt="" width="1340" height="555">
+  <section class="hero shell">
+    <div class="hero-in">
+      <h1>Milklosh<img src="assets/img/studio.svg" alt=" studio" width="360" height="172"></h1>
+      <p class="lead">Robię gry w pojedynkę. W jednej latasz nad Warszawą, w drugiej biegniesz po barierce autostrady.</p>
     </div>
-    <div class="shell hero-in">
-      <h1>Gry, w których <span class="glow">miasto</span> jest&nbsp;trasą.</h1>
-      <p class="lead">Milklosh studio to niezależne studio gier. W Socketborn przeskakujesz po liniach energetycznych nad Warszawą, w Barierce biegniesz po autostradowej barierce.</p>
-      <div class="cta">
-        <a class="btn" href="#barierka">Zagraj w Barierkę</a>
-        <a class="btn ghost" href="#socketborn">Poznaj Socketborn</a>
-      </div>
-    </div>
-
-    <div class="shell">
-      <div class="posters">
-        <a class="poster" href="#socketborn">
-          <img src="assets/img/moc-wysysanie.webp" alt="" loading="eager" width="1100" height="619">
-          <span class="poster-txt">
-            <span class="chip live">W produkcji</span>
-            <b>Socketborn</b>
-            <span>Akcja w otwartym świecie · 3D · macOS</span>
-          </span>
-        </a>
-        <a class="poster pixel" href="#barierka">
-          <img src="assets/img/barierka-miasto-noca.webp" alt="" loading="eager" width="1200" height="624">
-          <span class="poster-txt">
-            <span class="chip ok">Do zagrania teraz</span>
-            <b class="px">Barierka</b>
-            <span>Pikselowy runner · przeglądarka i telefon</span>
-          </span>
-        </a>
-      </div>
+    <div class="posters">
+      <a class="poster" href="#socketborn">
+        <img src="assets/img/tramwaj.webp" alt="Tramwaj w Warszawie o zmierzchu" fetchpriority="high" width="1280" height="720">
+        <span class="poster-txt">
+          <span class="status">W produkcji · macOS</span>
+          <b>Socketborn</b>
+        </span>
+      </a>
+      <a class="poster pixel" href="#barierka">
+        <img src="assets/img/barierka-miasto-noca.webp" alt="Bieg po barierce na tle nocnego miasta" width="1200" height="624">
+        <span class="poster-txt">
+          <span class="status">Zagraj w przeglądarce</span>
+          <b class="px">Barierka</b>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -107,7 +92,7 @@
 
       <h3 class="mini-h">Co potrafi Karol</h3>
       <div class="bento">
-        <article class="tile t-wide">
+        <article class="tile">
           <img src="assets/img/moc-przeskok.webp" alt="Wyścig po kablach nad ulicami Woli" loading="lazy" width="1100" height="619">
           <div class="tile-txt"><b>Przeskok po liniach</b><span>Zamieniasz się w prąd i lecisz trakcją tramwajową, latarniami i liniami energetycznymi.</span></div>
         </article>
@@ -119,15 +104,15 @@
           <img src="assets/img/moc-wysysanie.webp" alt="Wysysanie prądu z latarni między wieżowcami" loading="lazy" width="1100" height="619">
           <div class="tile-txt"><b>Pioruny z rąk</b><span>Wysysasz prąd z ulicy i oddajesz go jako wyładowanie.</span></div>
         </article>
-        <article class="tile t-wide">
+        <article class="tile">
           <img src="assets/img/fabula-telebim.webp" alt="Telebim na Placu Zamkowym z Vanderholtem" loading="lazy" width="1100" height="619">
           <div class="tile-txt"><b>Miasto ogląda Cię w wiadomościach</b><span>Telebimy, witryny RTV i gazety pokazują, jak kraj widzi Karola.</span></div>
         </article>
-        <article class="tile t-half">
+        <article class="tile">
           <img src="assets/img/moc-burza.webp" alt="Piorun z burzy ładuje Karola na dachu" loading="lazy" width="1100" height="619">
           <div class="tile-txt"><b>Burza to darmowa energia</b><span>Pogoda zmienia się sama. Stań na dachu w czasie burzy, a piorun naładuje Cię o 60 energii.</span></div>
         </article>
-        <article class="tile t-half">
+        <article class="tile">
           <img src="assets/img/moc-drzewko.webp" alt="Drzewko mocy z czterema gałęziami" loading="lazy" width="1100" height="619">
           <div class="tile-txt"><b>Drzewko mocy</b><span>Cztery gałęzie: Błyskawica, Piorun, Uderzenie z nieba i Rdzeń.</span></div>
         </article>
@@ -157,6 +142,9 @@
       </div>
     </div>
     <div class="carousel" tabindex="0" aria-label="Zrzuty ekranu z Socketborn">
+      <button class="shot" data-full="assets/img/aula.webp"><img src="assets/img/aula.webp" alt="Krużganki i świetlik w auli Politechniki Warszawskiej" loading="lazy" width="1000" height="562"></button>
+      <button class="shot" data-full="assets/img/biurko.webp"><img src="assets/img/biurko.webp" alt="Biurko Karola w świetle lampki" loading="lazy" width="1000" height="562"></button>
+      <button class="shot" data-full="assets/img/tramwaj.webp"><img src="assets/img/tramwaj.webp" alt="Warszawski tramwaj o zmierzchu" loading="lazy" width="1280" height="720"></button>
       <button class="shot" data-full="assets/img/zuraw.webp"><img src="assets/img/zuraw-640.webp" alt="Karol na wysięgniku żurawia 168 m nad budową" loading="lazy" width="640" height="360"></button>
       <button class="shot" data-full="assets/img/uderzenie.webp"><img src="assets/img/uderzenie-640.webp" alt="Wyładowanie z wyssanej trakcji na torach" loading="lazy" width="640" height="360"></button>
       <button class="shot" data-full="assets/img/lot.webp"><img src="assets/img/lot-640.webp" alt="Lot nad kamienicami Starego Miasta" loading="lazy" width="640" height="360"></button>
@@ -187,7 +175,7 @@
         </div>
         <div class="console-bar">
           <span class="keys"><kbd>←</kbd><kbd>→</kbd> bieg <kbd>Spacja</kbd> skok <kbd>↓</kbd> kucnięcie <kbd>P</kbd> pauza</span>
-          <a class="btn small" href="barierka/" target="_blank" rel="noopener">Pełny ekran ↗</a>
+          <a class="btn small" href="barierka/" target="_blank" rel="noopener">Pełny ekran<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
 
@@ -227,7 +215,7 @@
   <section class="kulisy" id="kulisy" aria-labelledby="ku-h">
     <div class="shell kulisy-in">
       <div class="kulisy-txt">
-        <h2 id="ku-h">Gra powstaje na oczach widzów</h2>
+        <h2 id="ku-h">Kulisy pracy nad grami</h2>
         <p>Krótkie filmy z postępów prac nad Socketborn i Barierką wrzucam na TikToka.</p>
         <a class="btn" href="https://www.tiktok.com/@milklosh.studio" target="_blank" rel="noopener">Obserwuj na TikToku</a>
       </div>
@@ -244,8 +232,8 @@
   <section class="studio" id="kontakt" aria-labelledby="st-h">
     <div class="shell studio-in">
       <div>
-        <h2 id="st-h">Jedna osoba, dużo prądu</h2>
-        <p class="studio-p">Milklosh studio to jednoosobowe, niezależne studio gier. Każdą grę projektuję, programuję i testuję sam. Socketborn trafi na itch.io, kiedy będzie gotowy, a w Barierkę możesz zagrać już teraz.</p>
+        <h2 id="st-h">O studiu</h2>
+        <p class="studio-p">W Milklosh studio sam projektuję, programuję i testuję gry. Socketborn trafi na itch.io, kiedy będzie gotowy, a w Barierkę możesz zagrać już teraz.</p>
       </div>
       <aside class="contact" aria-label="Kontakt">
         <span class="label">Napisz</span>
